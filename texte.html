@@ -62,6 +62,20 @@ function copierTexte() {
   else { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); document.getElementById("copie").textContent = "Résultat copié !"; }
 }
 </script>
+
+<section class="guide">
+<h2>Comment utiliser cet outil ?</h2>
+<ol>
+<li>Collez ou écrivez votre texte dans la zone prévue.</li>
+<li>Cliquez sur le bouton de la transformation voulue : MAJUSCULES, minuscules, Première Lettre En Majuscule, Sans accents ou Texte inversé.</li>
+<li>Lisez le résultat dans l'encadré qui apparaît en dessous.</li>
+<li>Cliquez sur « Copier le résultat » pour le réutiliser ailleurs.</li>
+</ol>
+<h2>Questions fréquentes</h2>
+<details><summary>Que fait l'option « Sans accents » ?</summary><p>Elle enlève les accents des lettres : « élève » devient « eleve » et « façade » devient « facade ». Les autres lettres restent inchangées.</p></details>
+<details><summary>Que fait l'option « Première Lettre En Majuscule » ?</summary><p>Elle met en majuscule la première lettre de chaque mot et le reste en minuscules : « bonjour tout le monde » devient « Bonjour Tout Le Monde ».</p></details>
+<details><summary>Mon texte est-il conservé quelque part ?</summary><p>Non. La transformation se fait entièrement dans votre navigateur : votre texte n'est ni envoyé, ni enregistré.</p></details>
+</section>
 </main>
 <!-- Remplacer par le code Google AdSense une fois approuvé -->
 <div class="ad-slot">Espace publicitaire</div>
