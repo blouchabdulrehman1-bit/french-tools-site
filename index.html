@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outils Gratuits — Des outils en ligne gratuits et rapides</title>
+<meta name="description" content="Outils Gratuits : calculateur d'âge, générateur de mot de passe, compteur de mots, générateur de QR Code, convertisseur d'unités, nombre aléatoire, chronomètre et minuteur. Gratuits, rapides et sans inscription.">
+<meta property="og:title" content="Outils Gratuits — Des outils en ligne gratuits et rapides">
+<meta property="og:description" content="Outils Gratuits : calculateur d'âge, générateur de mot de passe, compteur de mots, générateur de QR Code, convertisseur d'unités, nombre aléatoire, chronomètre et minuteur. Gratuits, rapides et sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/french-tools-site/index.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Outils Gratuits","inLanguage":"fr","url":"https://blouchabdulrehman1-bit.github.io/french-tools-site/","description":"Des outils gratuits en ligne en français : calculateur d'âge, générateur de mot de passe, compteur de mots, générateur de QR Code, convertisseur d'unités, calculateur d'IMC, générateur de prénoms, calculateur de pourcentage et convertisseur de texte."}
+</script>
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="age.html">Âge</a><a href="password.html">Mot de passe</a><a href="qr.html">QR Code</a></nav>
+</div></header>
+<main>
+<section class="hero">
+<h1>Tous vos outils gratuits, au même endroit</h1>
+<p>11 outils gratuits : calculez, générez, convertissez et comptez en quelques secondes. Aucune inscription, aucune donnée envoyée : tout fonctionne dans votre navigateur.</p>
+<div class="search"><input id="recherche" type="text" placeholder="Rechercher un outil… (ex : âge, mot de passe, QR)"><button type="button" onclick="filtrerOutils(document.getElementById('recherche').value)">Rechercher</button></div>
+</section>
+<p id="aucun-resultat" style="display:none;text-align:center" class="muted">Aucun outil trouvé pour cette recherche.</p>
+<div class="grid" id="liste-outils">
+<a class="card" href="age.html"><span class="icon">🎂</span><h2>Calculateur d'âge</h2><p class="cat">Calcul</p><p>Calculez votre âge exact en années, mois et jours, et la date de votre prochain anniversaire.</p></a>
+<a class="card" href="password.html"><span class="icon">🔐</span><h2>Générateur de mot de passe</h2><p class="cat">Sécurité</p><p>Créez un mot de passe fort et unique, avec un indicateur de force et un bouton copier.</p></a>
+<a class="card" href="words.html"><span class="icon">📝</span><h2>Compteur de mots et de caractères</h2><p class="cat">Texte</p><p>Comptez les mots, les caractères, les phrases et le temps de lecture de votre texte.</p></a>
+<a class="card" href="qr.html"><span class="icon">🔲</span><h2>Générateur de QR Code</h2><p class="cat">Image</p><p>Transformez un texte ou un lien en QR Code et téléchargez-le en image PNG.</p></a>
+<a class="card" href="units.html"><span class="icon">📏</span><h2>Convertisseur d'unités</h2><p class="cat">Calcul</p><p>Convertissez les longueurs, les poids et les températures en un clic.</p></a>
+<a class="card" href="random.html"><span class="icon">🎲</span><h2>Générateur de nombre aléatoire</h2><p class="cat">Hasard</p><p>Tirez un ou plusieurs nombres au hasard entre un minimum et un maximum.</p></a>
+<a class="card" href="imc.html"><span class="icon">⚖️</span><h2>Calculateur d'IMC</h2><p class="cat">Santé</p><p>Calculez votre indice de masse corporelle et découvrez votre catégorie et votre poids santé.</p></a>
+<a class="card" href="noms.html"><span class="icon">👶</span><h2>Générateur de prénoms</h2><p class="cat">Idées</p><p>Générez 10 prénoms français au hasard pour un garçon, une fille ou les deux.</p></a>
+<a class="card" href="pourcentage.html"><span class="icon">📊</span><h2>Calculateur de pourcentage</h2><p class="cat">Calcul</p><p>Calculez un pourcentage, une augmentation ou une baisse en un clic.</p></a>
+<a class="card" href="texte.html"><span class="icon">🔤</span><h2>Convertisseur de texte</h2><p class="cat">Texte</p><p>Majuscules, minuscules, première lettre en majuscule, sans accents ou texte inversé.</p></a>
+<a class="card" href="timer.html"><span class="icon">⏱️</span><h2>Chronomètre et minuteur</h2><p class="cat">Temps</p><p>Mesurez le temps avec le chronomètre ou lancez un compte à rebours.</p></a>
+</div>
+<section style="max-width:720px;margin:2rem auto 0">
+<h2 style="margin-bottom:.5rem">Pourquoi utiliser Outils Gratuits ?</h2>
+<p class="muted">Tous les outils sont gratuits et illimités. Vos textes et vos données restent sur votre appareil : rien n'est envoyé sur un serveur. Les outils fonctionnent sur téléphone, tablette et ordinateur.</p>
+</section>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p></footer>
+<script src="script.js"></script>
+</body>
+</html>

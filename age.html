@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur d'âge — Outils Gratuits</title>
+<meta name="description" content="Calculez votre âge exact en années, mois et jours à partir de votre date de naissance, et découvrez la date de votre prochain anniversaire. Gratuit et sans inscription.">
+<meta property="og:title" content="Calculateur d'âge — Outils Gratuits">
+<meta property="og:description" content="Calculez votre âge exact en années, mois et jours à partir de votre date de naissance, et découvrez la date de votre prochain anniversaire. Gratuit et sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/french-tools-site/age.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="password.html">Mot de passe</a><a href="qr.html">QR Code</a></nav>
+</div></header>
+<main>
+<a class="back" href="index.html">← Tous les outils</a>
+<div class="tool">
+<h1>🎂 Calculateur d'âge</h1>
+<p class="intro">Entrez votre date de naissance pour connaître votre âge exact aujourd'hui.</p>
+<label for="naissance">Date de naissance</label>
+<input type="date" id="naissance" max="2026-12-19">
+<div style="margin-top:1rem"><button type="button" onclick="calculerAge()">Calculer mon âge</button></div>
+<div class="result" id="resultat">
+<h2>Votre âge</h2>
+<p class="big" id="age-exact"></p>
+<p id="age-detail" class="muted"></p>
+<p id="anniversaire"></p>
+</div>
+<p id="erreur" style="color:#b91c1c;margin-top:.8rem"></p>
+</div>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p></footer>
+<script>
+function calculerAge() {
+  var input = document.getElementById("naissance").value;
+  var err = document.getElementById("erreur");
+  var res = document.getElementById("resultat");
+  err.textContent = ""; res.classList.remove("show");
+  if (!input) { err.textContent = "Veuillez choisir une date de naissance."; return; }
+  var naiss = new Date(input + "T00:00:00");
+  var auj = new Date(); auj.setHours(0,0,0,0);
+  if (naiss > auj) { err.textContent = "La date de naissance ne peut pas être dans le futur."; return; }
+  var ans = auj.getFullYear() - naiss.getFullYear();
+  var mois = auj.getMonth() - naiss.getMonth();
+  var jours = auj.getDate() - naiss.getDate();
+  if (jours < 0) { mois--; var prec = new Date(auj.getFullYear(), auj.getMonth(), 0); jours += prec.getDate(); }
+  if (mois < 0) { ans--; mois += 12; }
+  var totalJours = Math.floor((auj - naiss) / 86400000);
+  var prochain = new Date(auj.getFullYear(), naiss.getMonth(), naiss.getDate());
+  if (prochain < auj) prochain.setFullYear(auj.getFullYear() + 1);
+  var joursRestants = Math.ceil((prochain - auj) / 86400000);
+  document.getElementById("age-exact").textContent = ans + " ans, " + mois + " mois et " + jours + " jours";
+  document.getElementById("age-detail").textContent = "Soit " + totalJours.toLocaleString("fr-FR") + " jours depuis votre naissance.";
+  document.getElementById("anniversaire").textContent = joursRestants === 0
+    ? "🎉 C'est votre anniversaire aujourd'hui ! Joyeux anniversaire !"
+    : "Votre prochain anniversaire est le " + prochain.toLocaleDateString("fr-FR") + " (dans " + joursRestants + " jour" + (joursRestants > 1 ? "s" : "") + ").";
+  res.classList.add("show");
+}
+</script>
+</body>
+</html>

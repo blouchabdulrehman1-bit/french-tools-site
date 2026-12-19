@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de prénoms — Outils Gratuits</title>
+<meta name="description" content="Générez 10 prénoms français au hasard pour un garçon, une fille ou les deux. Idéal pour trouver un prénom de bébé. Gratuit et sans inscription.">
+<meta property="og:title" content="Générateur de prénoms — Outils Gratuits">
+<meta property="og:description" content="Générez 10 prénoms français au hasard pour un garçon, une fille ou les deux. Idéal pour trouver un prénom de bébé. Gratuit et sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/french-tools-site/noms.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="imc.html">IMC</a><a href="pourcentage.html">Pourcentage</a><a href="texte.html">Texte</a></nav>
+</div></header>
+<main>
+<a class="back" href="index.html">← Tous les outils</a>
+<div class="tool">
+<h1>👶 Générateur de prénoms</h1>
+<p class="intro">Trouvez l'inspiration : générez 10 prénoms français au hasard, pour un garçon, une fille ou les deux.</p>
+<label for="genre">Genre</label>
+<select id="genre">
+<option value="mixte">Garçon et fille</option>
+<option value="garcon">Garçon</option>
+<option value="fille">Fille</option>
+</select>
+<div style="margin-top:1rem" class="row">
+<button type="button" onclick="genererPrenoms()">Générer 10 prénoms</button>
+<button type="button" class="btn-secondary" onclick="copierPrenoms()">Copier la liste</button>
+</div>
+<div class="result" id="resultat">
+<h2>Vos prénoms</h2>
+<p id="liste-prenoms" style="font-size:1.15rem;line-height:1.9"></p>
+</div>
+<p id="copie" class="muted" style="margin-top:.6rem"></p>
+</div>
+<script>
+var GARCONS = ["Hugo","Louis","Gabriel","Raphaël","Jules","Léo","Adam","Lucas","Nathan","Ethan","Théo","Arthur","Noah","Liam","Maël","Sacha","Paul","Antoine","Maxime","Clément","Thomas","Nicolas","Pierre","Julien","Alexandre","Mathis","Enzo","Timéo","Evan","Romain","Baptiste","Quentin","Hugo","Victor","Émile","Gaspard","Louis","Marius","Oscar","Félix","Louis","Jérémy","Dorian","Kylian","Lorenzo","Noé","Eliott","Simon","Adrien","Valentin","Tristan","Bastien","Florian","Thibault","Guillaume","Antoine","Rémi","Alexis","Corentin","Dylan"];
+var FILLES = ["Emma","Jade","Louise","Alice","Chloé","Léa","Manon","Lina","Zoé","Camille","Sarah","Élise","Clara","Inès","Léa","Anna","Eva","Lola","Julia","Léa","Mia","Louna","Nina","Camille","Élise","Rose","Adèle","Alice","Margaux","Claire","Sophie","Élise","Anaïs","Elsa","Marine","Céline","Laura","Julie","Marion","Camille","Laure","Nathalie","Isabelle","Valérie","Aurélie","Caroline","Élodie","Florence","Hélène","Pauline","Charlotte","Victoria","Ambre","Capucine","Apolline","Constance","Joséphine","Madeleine","Agathe","Bérénice"];
+var derniers = [];
+function melanger(t) { for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = t[i]; t[i] = t[j]; t[j] = tmp; } return t; }
+function genererPrenoms() {
+  var g = document.getElementById("genre").value;
+  var source = g === "garcon" ? GARCONS.slice() : g === "fille" ? FILLES.slice() : GARCONS.concat(FILLES).slice();
+  melanger(source);
+  derniers = source.slice(0, 10);
+  document.getElementById("liste-prenoms").textContent = derniers.join(" · ");
+  document.getElementById("resultat").classList.add("show");
+  document.getElementById("copie").textContent = "";
+}
+function copierPrenoms() {
+  if (!derniers.length) { document.getElementById("copie").textContent = "Générez d'abord une liste de prénoms."; return; }
+  var txt = derniers.join(", ");
+  if (navigator.clipboard) { navigator.clipboard.writeText(txt).then(function(){ document.getElementById("copie").textContent = "Liste copiée !"; }); }
+  else { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); document.getElementById("copie").textContent = "Liste copiée !"; }
+}
+genererPrenoms();
+</script>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blouchabdulrehman1-bit.github.io/french-tools-site/sitemap.xml

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de nombre aléatoire — Outils Gratuits</title>
+<meta name="description" content="Générez un ou plusieurs nombres aléatoires entre un minimum et un maximum. Idéal pour les tirages au sort, les jeux et les décisions. Gratuit et sans inscription.">
+<meta property="og:title" content="Générateur de nombre aléatoire — Outils Gratuits">
+<meta property="og:description" content="Générez un ou plusieurs nombres aléatoires entre un minimum et un maximum. Idéal pour les tirages au sort, les jeux et les décisions. Gratuit et sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/french-tools-site/random.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="units.html">Unités</a><a href="timer.html">Minuteur</a></nav>
+</div></header>
+<main>
+<a class="back" href="index.html">← Tous les outils</a>
+<div class="tool">
+<h1>🎲 Générateur de nombre aléatoire</h1>
+<p class="intro">Tirez un ou plusieurs nombres au hasard, par exemple pour un tirage au sort.</p>
+<div class="row">
+<div><label for="min">Minimum</label><input type="number" id="min" value="1"></div>
+<div><label for="max">Maximum</label><input type="number" id="max" value="100"></div>
+<div><label for="nb">Combien de nombres ?</label><input type="number" id="nb" value="1" min="1" max="100"></div>
+</div>
+<label class="check"><input type="checkbox" id="uniques"> Nombres uniques (sans doublon)</label>
+<div style="margin-top:1rem"><button type="button" onclick="tirer()">Générer</button></div>
+<div class="result" id="resultat"><h2>Résultat</h2><p class="big" id="nombres"></p></div>
+<p id="erreur" style="color:#b91c1c;margin-top:.8rem"></p>
+</div>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p></footer>
+<script>
+function tirer() {
+  var min = parseInt(document.getElementById("min").value, 10);
+  var max = parseInt(document.getElementById("max").value, 10);
+  var nb = parseInt(document.getElementById("nb").value, 10);
+  var uniques = document.getElementById("uniques").checked;
+  var err = document.getElementById("erreur"); err.textContent = "";
+  var res = document.getElementById("resultat"); res.classList.remove("show");
+  if (isNaN(min) || isNaN(max) || isNaN(nb)) { err.textContent = "Veuillez entrer des nombres valides."; return; }
+  if (min > max) { err.textContent = "Le minimum doit être inférieur ou égal au maximum."; return; }
+  if (nb < 1 || nb > 100) { err.textContent = "Choisissez entre 1 et 100 nombres."; return; }
+  if (uniques && nb > (max - min + 1)) { err.textContent = "Pas assez de nombres possibles pour un tirage unique dans cet intervalle."; return; }
+  var tirage = [];
+  if (uniques) {
+    var pool = []; for (var i = min; i <= max; i++) pool.push(i);
+    for (var j = 0; j < nb; j++) tirage.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  } else {
+    for (var k = 0; k < nb; k++) tirage.push(Math.floor(Math.random() * (max - min + 1)) + min);
+  }
+  document.getElementById("nombres").textContent = tirage.join("  •  ");
+  res.classList.add("show");
+}
+tirer();
+</script>
+</body>
+</html>

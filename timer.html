@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chronomètre et minuteur — Outils Gratuits</title>
+<meta name="description" content="Chronomètre gratuit avec tours et minuteur avec compte à rebours. Lancez, mettez en pause et réinitialisez en un clic. Gratuit et sans inscription.">
+<meta property="og:title" content="Chronomètre et minuteur — Outils Gratuits">
+<meta property="og:description" content="Chronomètre gratuit avec tours et minuteur avec compte à rebours. Lancez, mettez en pause et réinitialisez en un clic. Gratuit et sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/french-tools-site/timer.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="random.html">Aléatoire</a><a href="units.html">Unités</a></nav>
+</div></header>
+<main>
+<a class="back" href="index.html">← Tous les outils</a>
+<div class="tool">
+<h1>⏱️ Chronomètre et minuteur</h1>
+<h2 style="margin-top:1rem">Chronomètre</h2>
+<p class="big" id="chrono" style="text-align:center">00:00:00</p>
+<div class="row" style="justify-content:center">
+<button type="button" onclick="chronoDemarrer()">Démarrer</button>
+<button type="button" class="btn-secondary" onclick="chronoPause()">Pause</button>
+<button type="button" class="btn-secondary" onclick="chronoTour()">Tour</button>
+<button type="button" class="btn-secondary" onclick="chronoReset()">Réinitialiser</button>
+</div>
+<ul id="tours" style="margin-top:.8rem;padding-left:1.2rem"></ul>
+<hr style="margin:1.5rem 0;border:0;border-top:1px solid var(--border)">
+<h2>Minuteur (compte à rebours)</h2>
+<div class="row">
+<div><label for="min-min">Minutes</label><input type="number" id="min-min" value="5" min="0" max="599"></div>
+<div><label for="min-sec">Secondes</label><input type="number" id="min-sec" value="0" min="0" max="59"></div>
+</div>
+<p class="big" id="minuteur" style="text-align:center;margin-top:1rem">05:00</p>
+<div class="row" style="justify-content:center">
+<button type="button" onclick="minDemarrer()">Démarrer</button>
+<button type="button" class="btn-secondary" onclick="minPause()">Pause</button>
+<button type="button" class="btn-secondary" onclick="minReset()">Réinitialiser</button>
+</div>
+<p id="min-msg" style="text-align:center;margin-top:.6rem"></p>
+</div>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p></footer>
+<script>
+function fmt(ms) {
+  var s = Math.floor(ms / 1000);
+  var h = String(Math.floor(s / 3600)).padStart(2, "0");
+  var m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+  var sec = String(s % 60).padStart(2, "0");
+  return h + ":" + m + ":" + sec;
+}
+// Chronomètre
+var cStart = 0, cEcoule = 0, cTimer = null, cTours = 0;
+function majChrono() { document.getElementById("chrono").textContent = fmt(cEcoule + (cTimer ? Date.now() - cStart : 0)); }
+function chronoDemarrer() {
+  if (cTimer) return;
+  cStart = Date.now();
+  cTimer = setInterval(majChrono, 100);
+}
+function chronoPause() { if (!cTimer) return; cEcoule += Date.now() - cStart; clearInterval(cTimer); cTimer = null; majChrono(); }
+function chronoTour() {
+  majChrono();
+  cTours++;
+  var li = document.createElement("li");
+  li.textContent = "Tour " + cTours + " — " + document.getElementById("chrono").textContent;
+  document.getElementById("tours").appendChild(li);
+}
+function chronoReset() { clearInterval(cTimer); cTimer = null; cEcoule = 0; cTours = 0; document.getElementById("tours").innerHTML = ""; majChrono(); }
+// Minuteur
+var mRestant = 300, mTimer = null;
+function majMinuteur() {
+  var m = String(Math.floor(mRestant / 60)).padStart(2, "0");
+  var s = String(mRestant % 60).padStart(2, "0");
+  document.getElementById("minuteur").textContent = m + ":" + s;
+}
+function minDemarrer() {
+  if (mTimer) return;
+  if (mRestant <= 0) minReset();
+  document.getElementById("min-msg").textContent = "";
+  mTimer = setInterval(function () {
+    mRestant--;
+    majMinuteur();
+    if (mRestant <= 0) { clearInterval(mTimer); mTimer = null; document.getElementById("min-msg").textContent = "⏰ Temps écoulé !"; }
+  }, 1000);
+}
+function minPause() { clearInterval(mTimer); mTimer = null; }
+function minReset() {
+  minPause();
+  var mm = parseInt(document.getElementById("min-min").value, 10) || 0;
+  var ss = parseInt(document.getElementById("min-sec").value, 10) || 0;
+  mRestant = Math.min(35999, mm * 60 + ss);
+  document.getElementById("min-msg").textContent = "";
+  majMinuteur();
+}
+document.getElementById("min-min").addEventListener("input", minReset);
+document.getElementById("min-sec").addEventListener("input", minReset);
+majMinuteur();
+</script>
+</body>
+</html>

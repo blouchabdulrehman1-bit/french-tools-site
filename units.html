@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convertisseur d'unités — Outils Gratuits</title>
+<meta name="description" content="Convertissez gratuitement les longueurs (mètres, kilomètres, miles), les poids (kg, grammes, livres) et les températures (Celsius, Fahrenheit, Kelvin).">
+<meta property="og:title" content="Convertisseur d'unités — Outils Gratuits">
+<meta property="og:description" content="Convertissez gratuitement les longueurs (mètres, kilomètres, miles), les poids (kg, grammes, livres) et les températures (Celsius, Fahrenheit, Kelvin).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/french-tools-site/units.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="qr.html">QR Code</a><a href="random.html">Aléatoire</a></nav>
+</div></header>
+<main>
+<a class="back" href="index.html">← Tous les outils</a>
+<div class="tool">
+<h1>📏 Convertisseur d'unités</h1>
+<p class="intro">Choisissez une catégorie, entrez une valeur, et le résultat s'affiche en direct.</p>
+<label for="categorie">Catégorie</label>
+<select id="categorie" onchange="changerCategorie()">
+<option value="longueur">Longueur</option>
+<option value="poids">Poids</option>
+<option value="temperature">Température</option>
+</select>
+<div class="row">
+<div><label for="valeur">Valeur</label><input type="number" id="valeur" value="1" step="any" oninput="convertir()"></div>
+<div><label for="de">De</label><select id="de" onchange="convertir()"></select></div>
+<div><label for="vers">Vers</label><select id="vers" onchange="convertir()"></select></div>
+</div>
+<div class="result show" style="margin-top:1rem"><h2>Résultat</h2><p class="big" id="resultat">—</p></div>
+</div>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p></footer>
+<script>
+var config = {
+  longueur: { unites: { "m": ["Mètres (m)", 1], "km": ["Kilomètres (km)", 1000], "cm": ["Centimètres (cm)", 0.01], "mm": ["Millimètres (mm)", 0.001], "mile": ["Miles (mi)", 1609.344], "pied": ["Pieds (ft)", 0.3048], "pouce": ["Pouces (in)", 0.0254] } },
+  poids: { unites: { "kg": ["Kilogrammes (kg)", 1], "g": ["Grammes (g)", 0.001], "mg": ["Milligrammes (mg)", 0.000001], "lb": ["Livres (lb)", 0.45359237], "oz": ["Onces (oz)", 0.0283495231], "t": ["Tonnes (t)", 1000] } },
+  temperature: { unites: { "C": ["Celsius (°C)", null], "F": ["Fahrenheit (°F)", null], "K": ["Kelvin (K)", null] } }
+};
+function remplirSelects() {
+  var cat = document.getElementById("categorie").value;
+  var unites = config[cat].unites;
+  ["de", "vers"].forEach(function (id) {
+    var sel = document.getElementById(id);
+    sel.innerHTML = "";
+    Object.keys(unites).forEach(function (k) {
+      var o = document.createElement("option"); o.value = k; o.textContent = unites[k][0]; sel.appendChild(o);
+    });
+  });
+  document.getElementById("vers").selectedIndex = 1;
+}
+function changerCategorie() { remplirSelects(); convertir(); }
+function convertir() {
+  var cat = document.getElementById("categorie").value;
+  var v = parseFloat(document.getElementById("valeur").value);
+  var de = document.getElementById("de").value, vers = document.getElementById("vers").value;
+  var out = document.getElementById("resultat");
+  if (isNaN(v)) { out.textContent = "—"; return; }
+  var r;
+  if (cat === "temperature") {
+    var c = de === "C" ? v : de === "F" ? (v - 32) * 5 / 9 : v - 273.15;
+    r = vers === "C" ? c : vers === "F" ? c * 9 / 5 + 32 : c + 273.15;
+  } else {
+    var base = v * config[cat].unites[de][1];
+    r = base / config[cat].unites[vers][1];
+  }
+  var arrondi = Math.abs(r) >= 1000 ? r.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) : (+r.toFixed(4)).toLocaleString("fr-FR");
+  out.textContent = v.toLocaleString("fr-FR") + " " + config[cat].unites[de][0] + " = " + arrondi + " " + config[cat].unites[vers][0];
+}
+remplirSelects(); convertir();
+</script>
+</body>
+</html>

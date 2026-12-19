@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de QR Code — Outils Gratuits</title>
+<meta name="description" content="Créez un QR Code gratuit à partir d'un texte ou d'un lien, puis téléchargez-le en image PNG. Gratuit et sans inscription.">
+<meta property="og:title" content="Générateur de QR Code — Outils Gratuits">
+<meta property="og:description" content="Créez un QR Code gratuit à partir d'un texte ou d'un lien, puis téléchargez-le en image PNG. Gratuit et sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/french-tools-site/qr.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="password.html">Mot de passe</a><a href="words.html">Mots</a></nav>
+</div></header>
+<main>
+<a class="back" href="index.html">← Tous les outils</a>
+<div class="tool">
+<h1>🔲 Générateur de QR Code</h1>
+<p class="intro">Entrez un texte ou un lien (par exemple https://example.com) pour créer votre QR Code.</p>
+<label for="contenu">Texte ou lien</label>
+<input type="text" id="contenu" placeholder="https://example.com" value="https://example.com">
+<label for="taille">Taille</label>
+<select id="taille"><option value="200">Petite (200 × 200)</option><option value="300" selected>Moyenne (300 × 300)</option><option value="400">Grande (400 × 400)</option></select>
+<div style="margin-top:1rem"><button type="button" onclick="genererQR()">Générer le QR Code</button></div>
+<div id="qrcode"></div>
+<div id="actions" style="display:none;text-align:center"><button type="button" onclick="telechargerQR()">Télécharger en PNG</button></div>
+<p id="erreur" style="color:#b91c1c;margin-top:.8rem"></p>
+<p class="muted" style="margin-top:.8rem">Astuce : testez votre QR Code avec l'appareil photo de votre téléphone.</p>
+</div>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p></footer>
+<script>
+function genererQR() {
+  var texte = document.getElementById("contenu").value.trim();
+  var err = document.getElementById("erreur");
+  err.textContent = "";
+  if (!texte) { err.textContent = "Veuillez entrer un texte ou un lien."; return; }
+  if (typeof QRCode === "undefined") {
+    err.textContent = "La bibliothèque QR Code n'a pas pu se charger (connexion Internet requise pour ce service). Vérifiez votre connexion et réessayez.";
+    return;
+  }
+  var taille = parseInt(document.getElementById("taille").value, 10);
+  var zone = document.getElementById("qrcode");
+  zone.innerHTML = "";
+  new QRCode(zone, { text: texte, width: taille, height: taille, correctLevel: QRCode.CorrectLevel.M });
+  document.getElementById("actions").style.display = "block";
+}
+function telechargerQR() {
+  var img = document.querySelector("#qrcode img");
+  var canvas = document.querySelector("#qrcode canvas");
+  var url = null;
+  if (img && img.src) url = img.src;
+  else if (canvas) url = canvas.toDataURL("image/png");
+  if (!url) return;
+  var a = document.createElement("a");
+  a.href = url; a.download = "qr-code.png"; a.click();
+}
+genererQR();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de pourcentage — Outils Gratuits</title>
+<meta name="description" content="Calculez un pourcentage, une augmentation ou une baisse en ligne : X % de Y, prix après remise, évolution en pourcentage. Gratuit et sans inscription.">
+<meta property="og:title" content="Calculateur de pourcentage — Outils Gratuits">
+<meta property="og:description" content="Calculez un pourcentage, une augmentation ou une baisse en ligne : X % de Y, prix après remise, évolution en pourcentage. Gratuit et sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/french-tools-site/pourcentage.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="imc.html">IMC</a><a href="pourcentage.html">Pourcentage</a><a href="texte.html">Texte</a></nav>
+</div></header>
+<main>
+<a class="back" href="index.html">← Tous les outils</a>
+<div class="tool">
+<h1>📊 Calculateur de pourcentage</h1>
+<p class="intro">Calculez un pourcentage, une augmentation ou une baisse en quelques secondes.</p>
+<label for="valeur">Valeur (le nombre de départ)</label>
+<input type="number" id="valeur" step="any" placeholder="Ex : 200">
+<label for="pourcent">Pourcentage (%)</label>
+<input type="number" id="pourcent" step="any" placeholder="Ex : 15">
+<div style="margin-top:1rem" class="row">
+<button type="button" onclick="calculerPct('de')">15 % de 200 = ?</button>
+<button type="button" class="btn-secondary" onclick="calculerPct('plus')">+ 15 %</button>
+<button type="button" class="btn-secondary" onclick="calculerPct('moins')">− 15 %</button>
+</div>
+<div class="result" id="resultat">
+<h2>Résultat</h2>
+<p class="big" id="pct-valeur"></p>
+<p id="pct-detail" class="muted"></p>
+</div>
+<p id="erreur" style="color:#b91c1c;margin-top:.8rem"></p>
+</div>
+<script>
+function fmt(n) { return Number(n.toFixed(2)).toLocaleString("fr-FR"); }
+function calculerPct(mode) {
+  var v = parseFloat(document.getElementById("valeur").value);
+  var p = parseFloat(document.getElementById("pourcent").value);
+  var err = document.getElementById("erreur");
+  var res = document.getElementById("resultat");
+  err.textContent = ""; res.classList.remove("show");
+  if (isNaN(v) || isNaN(p)) { err.textContent = "Veuillez entrer une valeur et un pourcentage."; return; }
+  var r, detail;
+  if (mode === "de") { r = v * p / 100; detail = p + " % de " + fmt(v) + " = " + fmt(r); }
+  else if (mode === "plus") { r = v * (1 + p / 100); detail = fmt(v) + " augmenté de " + p + " % = " + fmt(r); }
+  else { r = v * (1 - p / 100); detail = fmt(v) + " diminué de " + p + " % = " + fmt(r); }
+  document.getElementById("pct-valeur").textContent = fmt(r);
+  document.getElementById("pct-detail").textContent = detail;
+  res.classList.add("show");
+}
+</script>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p></footer>
+</body>
+</html>

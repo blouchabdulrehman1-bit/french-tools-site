@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compteur de mots et de caractères — Outils Gratuits</title>
+<meta name="description" content="Comptez les mots, les caractères avec et sans espaces, les phrases et les paragraphes de votre texte, et estimez le temps de lecture. Gratuit et sans inscription.">
+<meta property="og:title" content="Compteur de mots et de caractères — Outils Gratuits">
+<meta property="og:description" content="Comptez les mots, les caractères avec et sans espaces, les phrases et les paragraphes de votre texte, et estimez le temps de lecture. Gratuit et sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/french-tools-site/words.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="age.html">Âge</a><a href="password.html">Mot de passe</a></nav>
+</div></header>
+<main>
+<a class="back" href="index.html">← Tous les outils</a>
+<div class="tool">
+<h1>📝 Compteur de mots et de caractères</h1>
+<p class="intro">Collez votre texte ci-dessous : les chiffres se mettent à jour en direct.</p>
+<label for="texte">Votre texte</label>
+<textarea id="texte" placeholder="Écrivez ou collez votre texte ici…" oninput="compter()"></textarea>
+<div class="row" style="margin-top:.8rem"><button type="button" class="btn-secondary" onclick="effacer()">Effacer le texte</button><button type="button" class="btn-secondary" onclick="copierTexte()">Copier le texte</button></div>
+<div class="stats">
+<div class="stat"><b id="nb-mots">0</b>Mots</div>
+<div class="stat"><b id="nb-car">0</b>Caractères</div>
+<div class="stat"><b id="nb-car-sans">0</b>Caractères sans espaces</div>
+<div class="stat"><b id="nb-phrases">0</b>Phrases</div>
+<div class="stat"><b id="nb-para">0</b>Paragraphes</div>
+<div class="stat"><b id="temps">0 min</b>Temps de lecture</div>
+</div>
+<p id="copie-msg" class="muted" style="margin-top:.8rem"></p>
+</div>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p></footer>
+<script>
+function compter() {
+  var t = document.getElementById("texte").value;
+  var mots = t.trim() ? t.trim().split(/\s+/).length : 0;
+  var phrases = t.trim() ? (t.match(/[.!?…]+/g) || []).length : 0;
+  var para = t.trim() ? t.trim().split(/\n+/).filter(function (p) { return p.trim().length > 0; }).length : 0;
+  var minutes = Math.ceil(mots / 200);
+  document.getElementById("nb-mots").textContent = mots.toLocaleString("fr-FR");
+  document.getElementById("nb-car").textContent = t.length.toLocaleString("fr-FR");
+  document.getElementById("nb-car-sans").textContent = t.replace(/\s/g, "").length.toLocaleString("fr-FR");
+  document.getElementById("nb-phrases").textContent = phrases;
+  document.getElementById("nb-para").textContent = para;
+  document.getElementById("temps").textContent = mots === 0 ? "0 min" : (minutes < 1 ? "moins d'1 min" : minutes + " min");
+}
+function effacer() { document.getElementById("texte").value = ""; compter(); }
+function copierTexte() {
+  var t = document.getElementById("texte");
+  if (!t.value) return;
+  if (navigator.clipboard) { navigator.clipboard.writeText(t.value).then(function () { document.getElementById("copie-msg").textContent = "Texte copié !"; }); }
+  else { t.select(); document.execCommand("copy"); document.getElementById("copie-msg").textContent = "Texte copié !"; }
+}
+compter();
+</script>
+</body>
+</html>
